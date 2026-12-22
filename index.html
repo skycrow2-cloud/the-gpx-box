@@ -665,18 +665,16 @@
     border-top:1px solid var(--border);
   }
   #miniMap{ flex:1 1 0; min-height:110px; position:relative; }
-  .mini-north{position:absolute;top:6px;right:6px;z-index:2;width:28px;height:40px;border-radius:6px;
-    background:rgba(20,24,31,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;pointer-events:none;
-    box-shadow:0 1px 4px rgba(0,0,0,.4);}
-  /* Échelle de la grande carte : discrète (trait fin, sans fond), encore plus petite sur GSM */
-  #map .maplibregl-ctrl-scale{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+  .mini-north{position:absolute;top:5px;right:5px;z-index:2;width:14px;height:22px;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:.9;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.8));}
+  /* Échelle (grande carte et mini-carte) : discrète (trait fin, sans fond), encore plus petite sur GSM */
+  #map .maplibregl-ctrl-scale, #miniMap .maplibregl-ctrl-scale{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
     border-width:1.5px;font-size:10px;line-height:1.25;padding:0 4px;
     color:#3a3f47;border-color:#3a3f47;opacity:.9;
     text-shadow:0 0 2px rgba(255,255,255,.8),0 0 3px rgba(255,255,255,.6);}
   @media (max-width:760px), (max-height:500px) and (orientation:landscape){
-    #map .maplibregl-ctrl-scale{font-size:9px;line-height:1.15;padding:0 3px;border-width:1px;}
+    #map .maplibregl-ctrl-scale, #miniMap .maplibregl-ctrl-scale{font-size:9px;line-height:1.15;padding:0 3px;border-width:1px;}
   }
-  #miniMap .maplibregl-ctrl-scale{font-size:10px;padding:0 4px;border-width:1.5px;opacity:.85;}
   #miniMap .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0 0 5px 5px;}
   .profile-wrap h2{
     font-family:'Space Grotesk',sans-serif;
@@ -973,7 +971,6 @@
   :root[data-theme="light"] .hdr-pop option, :root[data-theme="light"] #importPanel option,
   :root[data-theme="light"] #routePanel option, :root[data-theme="light"] #osmPanel option{background:#ffffff;}
   :root[data-theme="light"] #startInvite .si-actions .btn{background:rgba(255,255,255,.55);border-color:rgba(255,138,0,.5);}
-  :root[data-theme="light"] .mini-north{background:rgba(255,255,255,.55);}
   :root[data-theme="light"] .maplibregl-ctrl-group, :root[data-theme="light"] .coord-box, :root[data-theme="light"] .search-row,
   :root[data-theme="light"] .pitch-control, :root[data-theme="light"] #sideToggle, :root[data-theme="light"] .topo-opacity,
   :root[data-theme="light"] #mapCtxMenu{border-color:rgba(255,138,0,.5);box-shadow:0 4px 14px rgba(40,30,10,.16);}
@@ -1954,7 +1951,7 @@
       var n = document.createElement('div');
       n.className = 'mini-north';
       n.title = 'Nord';
-      n.innerHTML = '<svg width="22" height="33" viewBox="0 0 22 33" aria-hidden="true"><text x="11" y="11" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#e8a33d" stroke="#000" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round">N</text><path d="M11 16 L17 32 L11 28 L5 32 Z" fill="#e8a33d" stroke="#14181f" stroke-width="1"/><path d="M11 16 L11 28 L5 32 Z" fill="#b97a1e"/></svg>';
+      n.innerHTML = '<svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><text x="7" y="8" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="9" fill="#3a3f47">N</text><path d="M7 10.5 L10.5 20.5 L7 18 L3.5 20.5 Z" fill="#3a3f47"/></svg>';
       miniMap.getContainer().appendChild(n);
       miniMap.on('rotate', function(){ n.style.transform = 'rotate(' + (-miniMap.getBearing()) + 'deg)'; });
     })();
