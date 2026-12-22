@@ -322,7 +322,7 @@
   .coord-box{
     position:absolute;
     right:10px;
-    bottom:38px;
+    bottom:48px;
     flex-direction:row-reverse;
     z-index:5;
     display:flex;
@@ -366,7 +366,7 @@
   .pitch-control{
     position:absolute;
     right:14px;
-    bottom:96px;
+    bottom:98px;
     z-index:5;
     width:32px;
     height:120px;
@@ -484,6 +484,18 @@
   .maplibregl-ctrl-group button:hover{background:rgba(255,255,255,.08);}
   .maplibregl-ctrl-attrib{background:transparent !important;font-size:10px;}
   .maplibregl-ctrl-attrib a{color:var(--text-muted);}
+  /* « i » des attributions : pastille orange, même taille et même axe que les autres icônes */
+  #map .maplibregl-ctrl-attrib.maplibregl-compact{box-sizing:border-box;min-width:30px;min-height:30px;margin:0 10px 8px 0;padding:0;border-radius:15px;
+    background:var(--glass) !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid rgba(232,163,61,.35);box-shadow:0 4px 14px rgba(0,0,0,.5);color:var(--text);}
+  #map .maplibregl-ctrl-attrib.maplibregl-compact-show{padding:7px 34px 7px 12px;background:var(--glass-strong) !important;}
+  #map .maplibregl-ctrl-attrib.maplibregl-compact a{color:var(--text);}
+  #map .maplibregl-ctrl-attrib.maplibregl-compact::after{display:none;}
+  #map .maplibregl-ctrl-attrib-button{top:auto;bottom:0;right:0;width:28px;height:28px;border-radius:50%;background:none !important;
+    color:var(--accent);outline:none;cursor:pointer;}
+  #map .maplibregl-ctrl-attrib-button::before{content:"i";display:block;text-align:center;font:700 16px/28px 'Space Grotesk',sans-serif;}
+  #map .maplibregl-ctrl-attrib-button:focus{box-shadow:none;}
+  #map .maplibregl-ctrl-attrib-button:focus-visible{box-shadow:0 0 0 2px var(--accent);}
   /* Icônes des contrôles (zoom, boussole…) en orange (#e8a33d) */
   .maplibregl-ctrl-icon{filter:invert(72%) sepia(53%) saturate(626%) hue-rotate(343deg) brightness(95%) contrast(91%);}
   /* boussole : nord en rouge, sud clair */
@@ -1014,7 +1026,7 @@
     .header-right{flex:1 1 100%;width:100%;margin-left:0;justify-content:center;gap:6px;}
     .header-right .toolbar-right{display:none;}
     #map{height:60vh;height:60dvh;}
-    .pitch-control{height:90px;bottom:80px;}
+    .pitch-control{height:90px;bottom:90px;}
     .pitch-control input[type=range]{width:76px;}
     #pitchTooltip{bottom:80px;}
   }
@@ -1915,15 +1927,19 @@
     attributionControl: { compact:true }
   });
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'top-right');
-  // GSM : attributions repliées en bas à droite (seul le « i » reste visible, un clic affiche le texte)
+  // Attributions repliées par défaut en bas à droite (PC, tablette, GSM) : seul le « i » reste visible, un clic affiche le texte.
+  // MapLibre les déplie quand il passe en mode compact : on les replie à ce moment-là, sans gêner l'ouverture par clic.
   (function(){
-    var mq = window.matchMedia('(max-width:760px), (max-height:500px) and (orientation:landscape)');
+    var a = document.querySelector('#map .maplibregl-ctrl-attrib');
+    if(!a) return;
+    var was = false;
     function fold(){
-      if(!mq.matches) return;
-      var a = document.querySelector('#map .maplibregl-ctrl-attrib');
-      if(a) a.classList.remove('maplibregl-compact-show');
+      var c = a.classList.contains('maplibregl-compact');
+      if(c && !was) a.classList.remove('maplibregl-compact-show');
+      was = c;
     }
-    fold(); map.once('load', fold); setTimeout(fold, 0);
+    fold();
+    new MutationObserver(fold).observe(a, { attributes:true, attributeFilter:['class'] });
   })();
 
   // ---------- Mini-carte : reste centrée sur la trace ----------
